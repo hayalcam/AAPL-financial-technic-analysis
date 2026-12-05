@@ -1,29 +1,21 @@
-# AAPL-financial-technic-analysis
-Automated Technical Analysis &amp; Decision Support System in Python: Computes 52 indicators from Yahoo Finance, generates 44 charts, and exports comprehensive PDF &amp; Excel reports.
-# 📈 Otomatik Teknik Analiz ve Karar Destek Sistemi
-Yahoo Finance (`yfinance`) üzerinden tarihsel fiyat verilerini çekerek **52 teknik göstergeyi** hesaplayan, çok faktörlü bir puanlama modeliyle alım-satım kararları üreten ve sonuçları **44 grafikli PDF** ile **13 sekmeli Excel** raporuna dönüştüren Python uygulamasıdır.
+# 📈 Automated Technical Analysis & Decision Support System
+# Enter the ticker symbol and company name you want to analyze below:
+# Examples: "AAPL" (Apple Inc.), "MSFT" (Microsoft), "NVDA" (NVIDIA), "THYAO.IS" (Turkish Airlines)
+# Update the TICKER and COMPANY_NAME variables below and run the script.(92th line)
+A Python application that fetches historical price data via Yahoo Finance (`yfinance`), computes **52 technical indicators**, generates trading decisions using a multi-factor scoring model, and exports the results into a **44-chart PDF** and a **13-sheet Excel** report.
 
-## 🚀 Özellikler
+## 🚀 Features
 
-* **Veri Çekme:** Seçilen hisse senedi için halka arzdan günümüze tüm günlük OHLCV verilerini otomatik indirir.
-* **52 Teknik Gösterge ve İstatistik:** Trend (SMA, EMA, WMA, MACD, ADX), Momentum (RSI, Stokastik, CCI, ROC), Volatilite (ATR, Bollinger Bantları), Hacim (OBV, CMF, MFI, VROC, A/D) ve Risk metrikleri (Sharpe, Sortino, Calmar, VaR %95, CVaR %95, Drawdown).
-* **Puanlama ve Karar Motoru:** Göstergeleri ağırlıklı olarak (Trend %35, Momentum %30, Hacim %25, Volatilite %10) puanlayarak `0–100` arası Teknik Skor üretir; ATR tabanlı Stop Loss ve 1R/2R/3R kâr al hedeflerini hesaplar.
-* **Görselleştirme ve Raporlama:** 
-  * `44 adet` yüksek çözünürlüklü teknik analiz grafiği (`PNG`)
-  * `68 sayfalık` Türkçe karakter destekli yönetici ve teknik analiz raporu (`PDF`)
-  * `13 sekmeli` ve tüm grafikleri gömülü olarak içeren çalışma kitabı (`XLSX`)
+- **Data Ingestion:** Automatically downloads complete daily OHLCV historical data from IPO to the present for the selected stock ticker.
+- **52 Technical Indicators & Risk Metrics:** Calculates Trend (SMA, EMA, WMA, MACD, ADX), Momentum (RSI, Stochastic, CCI, ROC), Volatility (ATR, Bollinger Bands), Volume (OBV, CMF, MFI, VROC, A/D), and Risk metrics (Sharpe, Sortino, Calmar, 95% VaR, 95% CVaR, Maximum Drawdown).
+- **Scoring & Decision Engine:** Evaluates indicators using weighted factors (Trend 35%, Momentum 30%, Volume 25%, Volatility 10%) to generate a Technical Score (`0–100`), alongside ATR-based Stop-Loss levels and 1R/2R/3R take-profit targets.
+- **Visualization & Reporting:**
+  - `44` high-resolution technical analysis charts (`PNG`)
+  - `68-page` comprehensive executive and technical analysis report (`PDF`)
+  - `13-sheet` workbook with all generated charts embedded (`XLSX`)
 
-## 🛠️ Kurulum ve Kullanım
+## 🛠️ Installation & Usage
 
-1. Gerekli kütüphaneleri yükleyin:
+1. Install the required libraries:
    ```bash
    pip install yfinance pandas numpy matplotlib fpdf2 openpyxl Pillow
-Kodun başındaki hisse bilgilerini düzenleyin:
-
-Python
-TICKER = "AAPL"          # Örn: "MSFT", "NVDA", "THYAO.IS"
-COMPANY_NAME = "Apple Inc."
-Kodu Google Colab veya yerel Python ortamınızda çalıştırın. İşlem tamamlandığında TICKER_Teknik_Analiz_Raporu.pdf ve TICKER_Teknik_Analiz_Raporu.xlsx dosyaları otomatik olarak oluşturulacaktır.
-
-⚠️ Yasal Uyarı
-Bu proje yalnızca eğitim ve karar destek amaçlı deneysel bir modeldir; yatırım tavsiyesi niteliği taşımaz.
